@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEART ANIMATION</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: black;
+            height: 100vh;
+        }
+        span{
+            background: url("https://cdn.iconscout.com/icon/premium/png-512-thumb/heart-icon-svg-download-png-676609.png?f=webp&w=512");
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            background-size: cover;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            animation: animate 6s linear infinite;
+            pointer-events: none;
+
+        }
+        @keyframes animate {
+            0%{
+                opacity: 1;
+                transform: translate(-50%,-50%);
+                filter: hue-rotate(0);
+            }
+            100%{
+                opacity: 0;
+                transform: translate(-50%,-5000%);
+                filter: hue-rotate(720deg);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <script>
+        const body1 = document.querySelector('body');
+        body1.addEventListener('mousemove',(event)=>{
+            const movex = event.offsetX;
+            const movey = event.offsetY;
+            const span1 = document.createElement('span');
+            span1.style.left = movex + 'px';
+            span1.style.top = movey + 'px';
+            span1.style.animationDuration = Math.random() * 1 + 1 + 's';
+            const size= Math.random() *100;
+            span1.style.width =size + 'px';
+            span1.style.height = size + 'px';
+            body1.appendChild(span1);
+            setTimeout(() => {
+                span1.remove();
+            }, 4000);
+        
+        });
+    </script>
+</body>
+</html>
